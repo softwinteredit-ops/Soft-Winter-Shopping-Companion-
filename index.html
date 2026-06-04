@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Soft Winter Shopping Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: #F5F2EE;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* FULLSCREEN VIEW */
+  #fullscreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  #fullscreen.active { display: flex; }
+
+  #fullscreen-name {
+    font-family: 'Lora', serif;
+    font-size: clamp(24px, 6vw, 34px);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-align: center;
+    padding: 0 24px;
+    margin-bottom: 14px;
+    transition: color 0.3s ease;
+  }
+
+  #fullscreen-tap {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    transition: color 0.3s ease;
+  }
+
+  /* MAIN VIEW */
+  #main {
+    padding: 36px 18px 48px;
+  }
+
+  .brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9A8FA8;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(22px, 5.5vw, 28px);
+    font-weight: 600;
+    color: #2C2838;
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: #9A8FA8;
+    margin: 0 auto 24px;
+  }
+
+  /* INSTRUCTIONS */
+  .instructions {
+    background: #EDE9E6;
+    border-radius: 3px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .instructions-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .instructions-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6A6478;
+    font-weight: 500;
+  }
+
+  .instructions-toggle-btn {
+    font-size: 18px;
+    color: #9A8FA8;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1;
+  }
+
+  .instructions-body {
+    padding: 0 18px 18px;
+  }
+
+  .instructions-body p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #4A4458;
+    margin-bottom: 12px;
+  }
+
+  .instructions-body p:last-child { margin-bottom: 0; }
+
+  .instructions-body em {
+    font-style: italic;
+    color: #6A6478;
+  }
+
+  .instructions-body a {
+    color: #5c3858;
+    text-decoration: underline;
+  }
+
+  .tip {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #E4E0DD;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #4A4458;
+  }
+
+  .tip strong {
+    color: #5c3858;
+    font-weight: 500;
+  }
+
+  /* SWATCH GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .swatch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .swatch-box {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 2px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    position: relative;
+  }
+
+  .swatch-item:active .swatch-box {
+    transform: scale(0.96);
+  }
+
+  .swatch-name {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: #4A4458;
+    margin-top: 7px;
+    text-align: center;
+    line-height: 1.35;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid #D8D4DC;
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 13px;
+    color: #9A8FA8;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    padding: 0 8px;
+  }
+
+  .footer a {
+    color: #5c3858;
+    text-decoration: underline;
+  }
+
+  .footer-brand {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9A8FA8;
+  }
+</style>
+</head>
+<body>
+
+<!-- FULLSCREEN COLOR VIEW -->
+<div id="fullscreen" onclick="closeSwatch()">
+  <div id="fullscreen-name"></div>
+  <div id="fullscreen-tap">Tap anywhere to return</div>
+</div>
+
+<!-- MAIN VIEW -->
+<div id="main">
+  <p class="brand">The Soft Winter Edit</p>
+  <h1>Your Shopping Companion</h1>
+  <div class="divider"></div>
+
+  <!-- INSTRUCTIONS -->
+  <div class="instructions">
+    <div class="instructions-toggle" onclick="toggleInstructions()">
+      <span class="instructions-label">How to use this tool</span>
+      <span class="instructions-toggle-btn" id="toggle-btn">−</span>
+    </div>
+    <div class="instructions-body" id="instructions-body">
+      <p>These 18 swatches represent a curated selection of the most flattering colors from the full Soft Winter palette. Tap any swatch to fill your screen with that color.</p>
+      <p>Hold your screen next to a garment or up to a product photo and compare. You are not looking for an exact match. Ask whether the color shares the same cool temperature, soft quality, and depth as the swatch.</p>
+      <p><em>These 18 swatches are a curated selection. For the complete 75 swatch Shopping Companion, visit <a href="https://www.etsy.com/shop/TheSoftWinterEdit" target="_blank">The Soft Winter Edit on Etsy</a>.</em></p>
+      <div class="tip"><strong>Tip:</strong> Add this page to your home screen for one-tap access while you shop. On iPhone, tap the Share button and select Add to Home Screen. On Android, tap the menu in your browser and select Add to Home Screen.</div>
+    </div>
+  </div>
+
+  <!-- SWATCH GRID -->
+  <div class="grid" id="grid"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Looking for deeper color guidance? The <a href="https://www.etsy.com/shop/TheSoftWinterEdit" target="_blank">Soft Winter Color Palette Guide</a> includes 75 swatches, colors to avoid, and a full seasonal comparison.</p>
+    <p class="footer-brand">The Soft Winter Edit</p>
+  </div>
+</div>
+
+<script>
+const swatches = [
+  { name: "Blue Gray",       hex: "#A8AABB" },
+  { name: "Cool Mauve Gray", hex: "#B4AAAE" },
+  { name: "Cool Charcoal",   hex: "#424248" },
+  { name: "Dusty Violet",    hex: "#9080A8" },
+  { name: "Violet Plum",     hex: "#4E2860" },
+  { name: "Deep Plum",       hex: "#5C3458" },
+  { name: "Soft Magenta",    hex: "#904878" },
+  { name: "Muted Raspberry", hex: "#A84870" },
+  { name: "Deep Berry",      hex: "#743058" },
+  { name: "Chambray",        hex: "#7A9AC0" },
+  { name: "True Denim",      hex: "#5A6E9E" },
+  { name: "True Blue",       hex: "#2B4F9E" },
+  { name: "Cool Sage",       hex: "#7A9E8C" },
+  { name: "Soft Teal",       hex: "#6E9AA0" },
+  { name: "Peacock Blue",    hex: "#2E6878" },
+  { name: "Cool Forest",     hex: "#3A5C50" },
+  { name: "Navy",            hex: "#2A3468" },
+  { name: "Cool Dark Brown", hex: "#3D2E38" },
+];
+
+function luminance(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return (0.299*r + 0.587*g + 0.114*b) / 255;
+}
+
+function needsBorder(hex) { return luminance(hex) > 0.45; }
+function textColor(hex) { return luminance(hex) > 0.45 ? '#2C2030' : '#F5F2EE'; }
+function subtextColor(hex) { return luminance(hex) > 0.45 ? 'rgba(44,32,48,0.5)' : 'rgba(245,242,238,0.5)'; }
+
+// Build grid
+const grid = document.getElementById('grid');
+swatches.forEach(s => {
+  const item = document.createElement('div');
+  item.className = 'swatch-item';
+  item.innerHTML = `
+    <div class="swatch-box" style="background:${s.hex};${needsBorder(s.hex) ? 'border:1px solid #D0CCCF;' : ''}"></div>
+    <span class="swatch-name">${s.name}</span>
+  `;
+  item.addEventListener('click', () => openSwatch(s));
+  grid.appendChild(item);
+});
+
+// Fullscreen
+const fs = document.getElementById('fullscreen');
+const fsName = document.getElementById('fullscreen-name');
+const fsTap = document.getElementById('fullscreen-tap');
+
+function openSwatch(s) {
+  fs.style.backgroundColor = s.hex;
+  fsName.textContent = s.name;
+  fsName.style.color = textColor(s.hex);
+  fsTap.style.color = subtextColor(s.hex);
+  fs.classList.add('active');
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
+}
+
+function closeSwatch() {
+  fs.classList.remove('active');
+}
+
+// Instructions toggle
+let instructionsOpen = true;
+function toggleInstructions() {
+  instructionsOpen = !instructionsOpen;
+  document.getElementById('instructions-body').style.display = instructionsOpen ? 'block' : 'none';
+  document.getElementById('toggle-btn').textContent = instructionsOpen ? '−' : '+';
+}
+</script>
+</body>
+</html>
